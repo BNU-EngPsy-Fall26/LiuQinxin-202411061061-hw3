@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>工程心理学 AI 助教可用性测试</title>
+<meta name="description" content="工程心理学 AI 助教可用性测试：依次完成三个学习任务并填写使用体验问卷。">
+<link rel="stylesheet" href="usability-test.css">
+</head>
+<body>
+<div class="page">
+
+  <header class="header">
+    <h1>工程心理学 AI 助教可用性测试</h1>
+    <p class="subtitle">Usability Testing</p>
+
+    <ol class="steps" id="steps" aria-label="测试步骤">
+      <li class="step" data-step="1"><span class="step-dot">1</span><span class="step-label">测试说明</span></li>
+      <li class="step" data-step="2"><span class="step-dot">2</span><span class="step-label">任务一：知识复习</span></li>
+      <li class="step" data-step="3"><span class="step-dot">3</span><span class="step-label">任务二：情境分析</span></li>
+      <li class="step" data-step="4"><span class="step-dot">4</span><span class="step-label">任务三：理解诊断</span></li>
+      <li class="step" data-step="5"><span class="step-dot">5</span><span class="step-label">使用体验问卷</span></li>
+      <li class="step" data-step="6"><span class="step-dot">6</span><span class="step-label">完成测试</span></li>
+    </ol>
+    <div class="progress" role="progressbar" aria-label="测试进度">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+  </header>
+
+  <main class="card" id="card">
+
+    <!-- ============ 第一步：测试说明 ============ -->
+    <section class="step-panel" data-step="1">
+      <h2>欢迎参加工程心理学 AI 助教可用性测试！</h2>
+      <p>本次测试旨在了解 AI 助教在实际学习场景中的使用体验，包括<strong>知识讲解、情境分析和学习反馈</strong>等功能。</p>
+      <p>请按照页面提示，依次完成三个任务，并在最后填写使用体验问卷。</p>
+      <p>预计需要 <strong>10–15 分钟</strong>。</p>
+      <p>测试过程中，请尽量独立使用 AI 助教，不需要追求标准答案。我们更关注你的真实使用体验。</p>
+
+      <div class="notice">
+        <h3>注意事项</h3>
+        <ul>
+          <li>请根据自己的理解自然地向 AI 助教提问；</li>
+          <li>不需要刻意使用某种固定的提问方式；</li>
+          <li>如果遇到困难，请如实记录；</li>
+          <li>不要在聊天中输入姓名、学号等个人信息；</li>
+          <li>测试数据仅用于课程作业分析。</li>
+        </ul>
+      </div>
+
+      <label class="consent">
+        <input type="checkbox" id="consent">
+        <span>我已阅读测试说明，并同意参与本次匿名测试。</span>
+      </label>
+    </section>
+
+    <!-- ============ 第二步：任务一 ============ -->
+    <section class="step-panel" data-step="2">
+      <h2>任务一：复习 W10 多资源理论</h2>
+      <p>请使用工程心理学 AI 助教复习 <strong>W10 多资源理论</strong>。</p>
+      <p>尝试了解这一理论的核心概念，并理解它如何解释现实生活中的多任务处理现象。你可以根据自己的需要向 AI 助教提问。</p>
+
+      <div class="inspect">
+        <h3>考察内容</h3>
+        <ul>
+          <li>是否能够找到合适的提问方式；</li>
+          <li>AI 是否能清晰地解释知识点；</li>
+          <li>是否能够提供对应的课程知识和课件出处；</li>
+          <li>回答是否容易理解。</li>
+        </ul>
+      </div>
+
+      <div class="task-actions">
+        <button type="button" class="btn btn-ghost" id="openAssistant1">打开 AI 助教 ↗</button>
+        <button type="button" class="btn btn-primary" id="startTask1">开始任务</button>
+      </div>
+      <p class="timer-hint" id="timerHint1"></p>
+
+      <div class="task-form" id="taskForm1" hidden>
+        <div class="field">
+          <label class="field-label" for="task1_status">任务完成情况 <span class="req">*</span></label>
+          <select id="task1_status" class="select">
+            <option value="">请选择…</option>
+            <option value="completed">独立完成</option>
+            <option value="completed_with_difficulty">遇到一些困难，但最终完成</option>
+            <option value="not_completed">未能完成</option>
+          </select>
+        </div>
+
+        <fieldset class="field rating">
+          <legend class="field-label">任务难度 <span class="req">*</span></legend>
+          <div class="likert" data-name="task1_difficulty">
+            <label><input type="radio" name="task1_difficulty" value="1"><span>1</span></label>
+            <label><input type="radio" name="task1_difficulty" value="2"><span>2</span></label>
+            <label><input type="radio" name="task1_difficulty" value="3"><span>3</span></label>
+            <label><input type="radio" name="task1_difficulty" value="4"><span>4</span></label>
+            <label><input type="radio" name="task1_difficulty" value="5"><span>5</span></label>
+          </div>
+          <p class="scale-note">1 = 很容易　·　5 = 很难</p>
+        </fieldset>
+
+        <div class="field">
+          <label class="field-label" for="task1_issue">使用过程中遇到的问题（选填）</label>
+          <textarea id="task1_issue" class="textarea" rows="3" placeholder="例如：不知道如何提问、回答太复杂、找不到课件出处等"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 第三步：任务二 ============ -->
+    <section class="step-panel" data-step="3">
+      <h2>任务二：分析护士监护屏情境</h2>
+      <p>假设一名护士在工作过程中，需要同时观察监护屏上的信息，并听取同事的口头交接。</p>
+      <p>请使用 AI 助教分析这个情境，尝试理解其中涉及的<strong>多资源理论</strong>，并思考哪些任务可能产生<strong>资源竞争</strong>。你可以进一步追问 AI，了解影响任务表现的因素。</p>
+
+      <div class="inspect">
+        <h3>考察内容</h3>
+        <ul>
+          <li>能否将抽象理论应用于真实情境；</li>
+          <li>AI 能否结合情境进行解释；</li>
+          <li>是否能够引导参与者思考，而不只是直接给出答案；</li>
+          <li>回答是否具有针对性。</li>
+        </ul>
+      </div>
+
+      <div class="task-actions">
+        <button type="button" class="btn btn-ghost" id="openAssistant2">打开 AI 助教 ↗</button>
+        <button type="button" class="btn btn-primary" id="startTask2">开始任务</button>
+      </div>
+      <p class="timer-hint" id="timerHint2"></p>
+
+      <div class="task-form" id="taskForm2" hidden>
+        <div class="field">
+          <label class="field-label" for="task2_status">任务完成情况 <span class="req">*</span></label>
+          <select id="task2_status" class="select">
+            <option value="">请选择…</option>
+            <option value="completed">独立完成</option>
+            <option value="completed_with_difficulty">遇到一些困难，但最终完成</option>
+            <option value="not_completed">未能完成</option>
+          </select>
+        </div>
+
+        <fieldset class="field rating">
+          <legend class="field-label">任务难度 <span class="req">*</span></legend>
+          <div class="likert" data-name="task2_difficulty">
+            <label><input type="radio" name="task2_difficulty" value="1"><span>1</span></label>
+            <label><input type="radio" name="task2_difficulty" value="2"><span>2</span></label>
+            <label><input type="radio" name="task2_difficulty" value="3"><span>3</span></label>
+            <label><input type="radio" name="task2_difficulty" value="4"><span>4</span></label>
+            <label><input type="radio" name="task2_difficulty" value="5"><span>5</span></label>
+          </div>
+          <p class="scale-note">1 = 很容易　·　5 = 很难</p>
+        </fieldset>
+
+        <div class="field">
+          <label class="field-label" for="task2_issue">使用过程中遇到的问题（选填）</label>
+          <textarea id="task2_issue" class="textarea" rows="3" placeholder="例如：AI 没有结合具体情境、引导不自然等"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 第四步：任务三 ============ -->
+    <section class="step-panel" data-step="4">
+      <h2>任务三：检查自己对信号检测论的理解</h2>
+      <p>请向 AI 助教解释你对<strong>信号检测论</strong>中某个概念的理解。</p>
+      <p>你可以选择命中、虚报、漏报、正确拒绝、敏感性或判断标准等概念。请让 AI 助教通过提问检查你的理解，并根据你的回答帮助你发现可能存在的知识漏洞。</p>
+
+      <div class="inspect">
+        <h3>考察内容</h3>
+        <ul>
+          <li>是否能够识别参与者的理解程度；</li>
+          <li>是否能通过追问发现知识漏洞；</li>
+          <li>是否能区分正确理解和错误理解；</li>
+          <li>反馈是否具有针对性；</li>
+          <li>是否能够根据参与者的回答调整讲解难度。</li>
+        </ul>
+      </div>
+
+      <div class="task-actions">
+        <button type="button" class="btn btn-ghost" id="openAssistant3">打开 AI 助教 ↗</button>
+        <button type="button" class="btn btn-primary" id="startTask3">开始任务</button>
+      </div>
+      <p class="timer-hint" id="timerHint3"></p>
+
+      <div class="task-form" id="taskForm3" hidden>
+        <div class="field">
+          <label class="field-label" for="task3_status">任务完成情况 <span class="req">*</span></label>
+          <select id="task3_status" class="select">
+            <option value="">请选择…</option>
+            <option value="completed">独立完成</option>
+            <option value="completed_with_difficulty">遇到一些困难，但最终完成</option>
+            <option value="not_completed">未能完成</option>
+          </select>
+        </div>
+
+        <fieldset class="field rating">
+          <legend class="field-label">任务难度 <span class="req">*</span></legend>
+          <div class="likert" data-name="task3_difficulty">
+            <label><input type="radio" name="task3_difficulty" value="1"><span>1</span></label>
+            <label><input type="radio" name="task3_difficulty" value="2"><span>2</span></label>
+            <label><input type="radio" name="task3_difficulty" value="3"><span>3</span></label>
+            <label><input type="radio" name="task3_difficulty" value="4"><span>4</span></label>
+            <label><input type="radio" name="task3_difficulty" value="5"><span>5</span></label>
+          </div>
+          <p class="scale-note">1 = 很容易　·　5 = 很难</p>
+        </fieldset>
+
+        <div class="field">
+          <label class="field-label" for="task3_issue">使用过程中遇到的问题（选填）</label>
+          <textarea id="task3_issue" class="textarea" rows="3" placeholder="例如：AI 没有识别出我的理解错误等"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 第五步：使用体验问卷 ============ -->
+    <section class="step-panel" data-step="5">
+      <h2>使用体验问卷</h2>
+      <p>请根据刚才使用 AI 助教的整体体验，选择最符合你感受的选项。所有量表题均为 1–5 分：<strong>1 = 非常不同意，5 = 非常同意</strong>。</p>
+
+      <!-- SUS -->
+      <fieldset class="scale-group">
+        <legend class="group-title">系统可用性评价（SUS）</legend>
+        <ol class="scale-items" id="susItems">
+          <!-- 由 JS 注入 10 道题 -->
+        </ol>
+      </fieldset>
+
+      <!-- 信任 -->
+      <fieldset class="scale-group">
+        <legend class="group-title">对 AI 助教的信任评价</legend>
+        <p class="group-note">（本项目自编信任评价题，非标准化信任量表）</p>
+        <ol class="scale-items" id="trustItems">
+          <!-- 由 JS 注入 5 道题 -->
+        </ol>
+      </fieldset>
+
+      <!-- 开放式反馈 -->
+      <fieldset class="scale-group">
+        <legend class="group-title">开放式反馈（选填）</legend>
+        <div class="field">
+          <label class="field-label" for="fb1">1. 在刚才的三个任务中，你觉得哪个任务完成起来最困难？为什么？</label>
+          <textarea id="fb1" class="textarea" rows="3"></textarea>
+        </div>
+        <div class="field">
+          <label class="field-label" for="fb2">2. 使用过程中，你有没有遇到让你困惑、不方便或不满意的地方？请具体描述。</label>
+          <textarea id="fb2" class="textarea" rows="3"></textarea>
+        </div>
+        <div class="field">
+          <label class="field-label" for="fb3">3. 你认为这个 AI 助教最有帮助的功能是什么？</label>
+          <textarea id="fb3" class="textarea" rows="2"></textarea>
+        </div>
+        <div class="field">
+          <label class="field-label" for="fb4">4. 你觉得它在哪些方面还需要改进？</label>
+          <textarea id="fb4" class="textarea" rows="2"></textarea>
+        </div>
+        <div class="field">
+          <label class="field-label" for="fb5">5. 如果让你提出一条最重要的改进建议，你会提出什么？</label>
+          <textarea id="fb5" class="textarea" rows="2"></textarea>
+        </div>
+      </fieldset>
+    </section>
+
+    <!-- ============ 第六步：完成测试 ============ -->
+    <section class="step-panel" data-step="6">
+      <h2>感谢你参与本次测试！</h2>
+
+      <div class="summary" id="summary">
+        <p>参与者编号：<strong id="sumParticipant"></strong></p>
+        <p>已完成任务：<strong id="sumTasks"></strong></p>
+        <p>问卷完成情况：<strong id="sumSurvey"></strong></p>
+      </div>
+
+      <div class="submit-area">
+        <button type="button" class="btn btn-primary" id="submitBtn">提交测试数据</button>
+        <button type="button" class="btn btn-ghost" id="downloadBtn">下载 JSON 备用</button>
+      </div>
+
+      <div class="submit-status" id="submitStatus" hidden></div>
+    </section>
+
+  </main>
+
+  <footer class="foot">
+    <div class="nav-buttons">
+      <button type="button" class="btn btn-ghost" id="prevBtn" hidden>上一步</button>
+      <button type="button" class="btn btn-primary" id="nextBtn">下一步</button>
+    </div>
+    <p class="privacy-note">匿名测试 · 不记录姓名 / 学号 · 数据仅用于课程作业分析</p>
+  </footer>
+
+</div>
+
+<script src="usability-test/supabase-config.js"></script>
+<script src="usability-test.js"></script>
+</body>
+</html>
