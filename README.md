@@ -1,9 +1,14 @@
 # FoxLab · 工程心理学 AI 学习伙伴（作业三）
 
 > 核心理念：**和小狐一起，慢慢弄懂。** 一个覆盖 W1–W10 的学习空间：AI 提问与引导 → 知识库学习 → 主动复习 → 学习记录 → 针对性巩固。
-> 公开链接（GitHub Pages，加分项，暂未部署）：待部署后填写。
+> 在线体验（GitHub Pages，加分项）：见下方「在线体验」。
 > 项目码：`8N6XNR`（公开）。下载密钥不写在这里、不写进代码。
 > GitHub 仓库：<https://github.com/BNU-EngPsy-Fall26/LiuQinxin-202411061061-hw3>（组织 `BNU-EngPsy-Fall26`，公开）。
+
+## 在线体验
+
+- **AI 助教主页**：<https://bnu-engpsy-fall26.github.io/LiuQinxin-202411061061-hw3/> —— 直接体验工程心理学 AI 学习伙伴。
+- **可用性测试页面**：<https://bnu-engpsy-fall26.github.io/LiuQinxin-202411061061-hw3/usability-test.html> —— 参与三个学习任务并填写使用体验问卷。
 
 ## 1. 定义（DEFINE）
 - **目标用户**：正在学习《工程心理学》的心理学专业本科生。典型困境：记住了概念却理不清理论逻辑、混淆相近概念与实验范式、不会把理论迁移到现实人机交互情境、难以主动发现自己的知识漏洞。
