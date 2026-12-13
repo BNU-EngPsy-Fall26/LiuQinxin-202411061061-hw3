@@ -328,6 +328,11 @@
     const ta = $('#chat-input'); ta.value = prompt || '';
     setTimeout(() => { $('#chat-log').scrollTop = $('#chat-log').scrollHeight; ta.focus(); }, 60);
   }
+  function quizWithFox(itemId) {
+    const it = itemById(itemId); if (!it) return;
+    switchView('home');
+    ask('我想请你考考我关于「' + it.n + '」（' + it.week + '）的知识。请先出一道题问我，不要直接给答案，等我作答后再判断、解释和追问。');
+  }
   function resetChat() {
     messages = []; session = newSession();
     if (typeof resetSessionMemory === 'function') resetSessionMemory();
@@ -473,7 +478,7 @@
       </div>`;
     }).join('');
     $$('#kcards [data-ask]').forEach((b) => b.onclick = () => openChat('我想理解「' + itemById(b.dataset.ask).n + '」（' + itemById(b.dataset.ask).week + '）。请讲解这个概念。'));
-    $$('#kcards [data-quiz]').forEach((b) => b.onclick = () => startReviewDeck(null, b.dataset.quiz));
+    $$('#kcards [data-quiz]').forEach((b) => b.onclick = () => quizWithFox(b.dataset.quiz));
     $$('#kcards [data-fav]').forEach((b) => b.onclick = () => {
       const id = b.dataset.fav; const i = S.favorites.indexOf(id);
       if (i >= 0) { S.favorites.splice(i, 1); toast('已从复习移除'); } else { S.favorites.push(id); toast('已加入复习'); }
@@ -534,6 +539,7 @@
     else { items = buildSuggestions().filter((s) => s.type === 'concept').map((s) => itemById(s.id)).filter(Boolean); if (!items.length) items = ALL_ITEMS.slice(); }
     if (!items.length) { toast('没有可复习的内容'); return; }
     deck = { items, i: 0, done: 0, results: [] };
+    switchView('review');   // 从知识库「复习本章」/记录「去复习」等视图跳转时，确保复习视图可见
     renderDeck();
   }
   function renderDeck() {
