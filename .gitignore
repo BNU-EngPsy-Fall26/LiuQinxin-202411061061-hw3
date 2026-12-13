@@ -23,3 +23,6 @@ desktop.ini
 .vscode/
 
 # 注：eval_v1.csv / eval_v2.csv 是老师要求的交付物，不忽略（保留提交）。
+
+# ── 可用性测试原始导出（含参与者编号/UUID/提交时间，不公开）──
+usability_submissions_rows.csv
